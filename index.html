@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M&K Digital Learning Accelerator</title>
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --text: #1f2933;
+      --muted: #5f6b7a;
+      --accent: #6f4e37;
+      --accent-dark: #3f2d20;
+      --card: #ffffff;
+      --border: #e4ded4;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 24px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-weight: 700;
+      color: var(--accent-dark);
+      font-size: 1.1rem;
+    }
+
+    nav a {
+      margin-left: 18px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    nav a:hover { color: var(--accent); }
+
+    section {
+      padding: 72px 8%;
+      max-width: 1180px;
+      margin: auto;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 42px;
+      align-items: center;
+      min-height: 78vh;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.85rem;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      line-height: 1.02;
+      margin: 12px 0 20px;
+      color: var(--accent-dark);
+    }
+
+    h2 {
+      font-size: 2rem;
+      color: var(--accent-dark);
+      margin-bottom: 12px;
+    }
+
+    h3 { color: var(--accent-dark); }
+
+    .lead {
+      font-size: 1.2rem;
+      color: var(--muted);
+      max-width: 700px;
+    }
+
+    .buttons {
+      margin-top: 28px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 13px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      border: 2px solid var(--accent);
+    }
+
+    .primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .secondary {
+      color: var(--accent);
+      background: transparent;
+    }
+
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(63, 45, 32, 0.10);
+    }
+
+    .workflow-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .workflow-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .workflow-list li:last-child { border-bottom: none; }
+
+    .video-box {
+      background: #111827;
+      color: white;
+      border-radius: 24px;
+      padding: 60px 24px;
+      text-align: center;
+      margin-top: 28px;
+    }
+
+    .video-box p { color: #d1d5db; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 28px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 10px 28px rgba(63, 45, 32, 0.06);
+    }
+
+    .card ul { padding-left: 20px; }
+
+    .price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 12px 0;
+    }
+
+    .highlight {
+      border: 2px solid var(--accent);
+      transform: translateY(-6px);
+    }
+
+    .contact {
+      background: var(--accent-dark);
+      color: white;
+      border-radius: 28px;
+      padding: 48px;
+      text-align: center;
+    }
+
+    .contact h2 { color: white; }
+
+    .contact p { color: #e8dfd5; }
+
+    footer {
+      padding: 30px 8%;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 850px) {
+      header {
+        display: block;
+      }
+
+      nav {
+        margin-top: 12px;
+      }
+
+      nav a {
+        margin-left: 0;
+        margin-right: 14px;
+        display: inline-block;
+        margin-bottom: 8px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .highlight {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">M&K Digital Learning Accelerator™</div>
+    <nav>
+      <a href="#demo">Demo</a>
+      <a href="#problem">Problem</a>
+      <a href="#solution">Solution</a>
+      <a href="#case-studies">Case Studies</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">AI-Powered Storyline Development Framework</div>
+        <h1>Turn course requests into Storyline build packages faster.</h1>
+        <p class="lead">
+          A configurable Claude-powered workflow system for instructional designers,
+          eLearning developers, and learning teams who build in Articulate Storyline and Rise.
+        </p>
+        <div class="buttons">
+          <a class="button primary" href="#demo">Watch the Demo</a>
+          <a class="button secondary" href="#contact">Schedule a Call</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>What it helps produce</h3>
+        <ul class="workflow-list">
+          <li>Discovery outputs</li>
+          <li>Storyline build specifications</li>
+          <li>Developer-ready build guides</li>
+          <li>HTML prototypes</li>
+          <li>Importable PowerPoint drafts</li>
+          <li>Rise lesson outlines</li>
+          <li>SCORM screenshot audits</li>
+          <li>Brand and template guidance</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="demo">
+      <div class="eyebrow">Watch the Demo</div>
+      <h2>From course request to build guide in minutes.</h2>
+      <p class="lead">
+        Show a fictional course request, run the discovery workflow, and reveal the resulting
+        Storyline build package.
+      </p>
+
+      <div class="video-box">
+        <h3>Demo Video Placeholder</h3>
+        <p>Replace this box with your Loom, Synthesia, YouTube, or Vimeo embed code.</p>
+        <p>Suggested title: “From Course Request to Storyline Build Guide in Minutes.”</p>
+      </div>
+    </section>
+
+    <section id="problem">
+      <div class="eyebrow">The Problem</div>
+      <h2>Why Storyline projects are slow</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Messy discovery</h3>
+          <p>
+            Stakeholder requests often arrive incomplete, with unclear objectives,
+            vague audiences, and missing success criteria.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Too much interpretation</h3>
+          <p>
+            Developers lose time translating loose notes, unclear storyboards, and scattered
+            branding requirements into actual build decisions.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Manual QA</h3>
+          <p>
+            Screenshot audits, SCORM reviews, update tracking, and publishing cleanup are
+            often repetitive, inconsistent, and time-consuming.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="solution">
+      <div class="eyebrow">The Solution</div>
+      <h2>A repeatable AI-assisted eLearning workflow</h2>
+      <p class="lead">
+        The M&K Digital Learning Accelerator™ helps teams move from intake to design,
+        prototype, build guide, QA, and publishing support using a structured set of
+        configurable Claude skills.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>1. Configure</h3>
+          <p>
+            Capture brand colors, fonts, company naming, platform preferences,
+            connector settings, and file conventions.
+          </p>
+        </div>
+        <div class="card">
+          <h3>2. Generate</h3>
+          <p>
+            Produce discovery summaries, build specs, Storyline guides, Rise outlines,
+            HTML prototypes, and importable PowerPoint drafts.
+          </p>
+        </div>
+        <div class="card">
+          <h3>3. Verify</h3>
+          <p>
+            Use health checks, screenshot-to-slide mapping, SCORM screenshot audits,
+            and export cleanup to reduce rework.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="case-studies">
+      <div class="eyebrow">Case Studies</div>
+      <h2>Sample workflows</h2>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Sales Rep Onboarding</h3>
+          <p>
+            A fictional sales team needs a short onboarding lesson for new representatives.
+          </p>
+          <p><strong>Workflow:</strong> Discovery → Build Spec → Build Guide → HTML Prototype</p>
+          <p><strong>Result:</strong> A developer-ready package with objectives, slide structure, interaction notes, and build guidance.</p>
+        </div>
+
+        <div class="card">
+          <h3>Compliance Refresher Update</h3>
+          <p>
+            A compliance team needs to update an existing annual refresher course without rebuilding from scratch.
+          </p>
+          <p><strong>Workflow:</strong> Content Update → Screenshot Mapping → SCORM Audit → Export Cleanup</p>
+          <p><strong>Result:</strong> A structured update and QA plan.</p>
+        </div>
+
+        <div class="card">
+          <h3>Storyline + Rise Branding</h3>
+          <p>
+            A small learning team needs consistent branding across Storyline and Rise.
+          </p>
+          <p><strong>Workflow:</strong> Setup → Template Setup → Health Check</p>
+          <p><strong>Result:</strong> Brand guide, theme color mapping, font guidance, and template direction.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="eyebrow">Pricing</div>
+      <h2>Three ways to work together</h2>
+
+      <div class="grid">
+        <div class="card">
+          <h3>DIY Package</h3>
+          <div class="price">Starting at $799</div>
+          <p>Best for experienced IDs or developers who are comfortable installing and configuring skills independently.</p>
+          <ul>
+            <li>14 configurable workflow skills</li>
+            <li>Installation guide</li>
+            <li>Brand-config worksheet</li>
+            <li>Getting-started README</li>
+            <li>Skill-chaining diagram</li>
+            <li>6 months of email update notices</li>
+          </ul>
+        </div>
+
+        <div class="card highlight">
+          <h3>Guided Implementation</h3>
+          <div class="price">Starting at $2,500</div>
+          <p>Best for consultants, agencies, or teams that want help getting set up correctly.</p>
+          <ul>
+            <li>Everything in DIY</li>
+            <li>Live setup session</li>
+            <li>Brand configuration walkthrough</li>
+            <li>Demo folder setup</li>
+            <li>First workflow walkthrough</li>
+            <li>Two follow-up support calls</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Managed Optimization</h3>
+          <div class="price">Starting at $750/mo</div>
+          <p>Best for teams that want ongoing version updates and workflow optimization.</p>
+          <ul>
+            <li>Quarterly version updates</li>
+            <li>Claude compatibility review</li>
+            <li>Existing workflow refinements</li>
+            <li>Documentation updates</li>
+            <li>Quarterly strategy call</li>
+            <li>Priority support for covered workflows</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <h2>Schedule a call</h2>
+        <p>
+          Want to see whether this framework could support your Storyline or Rise workflow?
+          Let’s review your current process and identify where AI-assisted workflows could reduce rework.
+        </p>
+        <div class="buttons" style="justify-content:center;">
+          <a class="button primary" href="mailto:your-email@example.com?subject=M%26K%20Digital%20Learning%20Accelerator%20Call">Email to Schedule</a>
+          <a class="button secondary" href="https://www.linkedin.com/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 M&K Digital Learning Accelerator™. All rights reserved.
+  </footer>
+</body>
+</html>
