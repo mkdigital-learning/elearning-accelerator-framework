@@ -3,35 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>M&K Digital Learning Accelerator</title>
+  <title>M&K Digital Learning | Learning Accelerator Framework</title>
+
   <style>
     :root {
-      --bg: #f7f4ee;
-      --text: #1f2933;
-      --muted: #5f6b7a;
-      --accent: #6f4e37;
-      --accent-dark: #3f2d20;
-      --card: #ffffff;
-      --border: #e4ded4;
+      --primary: #1F4E5F;
+      --accent: #C97B4E;
+      --page: #FAF7F2;
+      --soft: #E8DDD0;
+      --text: #2C3E47;
+      --white: #FFFFFF;
+      --shadow: rgba(44, 62, 71, 0.12);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
       font-family: Arial, Helvetica, sans-serif;
-      background: var(--bg);
+      background: var(--page);
       color: var(--text);
       line-height: 1.6;
     }
 
     header {
-      padding: 24px 8%;
+      padding: 22px 8%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
+      background: var(--primary);
+      color: var(--page);
       position: sticky;
       top: 0;
       z-index: 10;
@@ -39,18 +42,20 @@
 
     .logo {
       font-weight: 700;
-      color: var(--accent-dark);
-      font-size: 1.1rem;
+      letter-spacing: 0.02em;
     }
 
     nav a {
-      margin-left: 18px;
+      color: var(--page);
       text-decoration: none;
-      color: var(--muted);
+      margin-left: 18px;
       font-size: 0.95rem;
+      opacity: 0.9;
     }
 
-    nav a:hover { color: var(--accent); }
+    nav a:hover {
+      color: var(--accent);
+    }
 
     section {
       padding: 72px 8%;
@@ -70,29 +75,42 @@
       color: var(--accent);
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      font-size: 0.82rem;
     }
 
     h1 {
-      font-size: clamp(2.4rem, 6vw, 5rem);
+      font-size: clamp(2.5rem, 6vw, 5rem);
       line-height: 1.02;
       margin: 12px 0 20px;
-      color: var(--accent-dark);
+      color: var(--primary);
     }
 
     h2 {
       font-size: 2rem;
-      color: var(--accent-dark);
+      color: var(--primary);
       margin-bottom: 12px;
     }
 
-    h3 { color: var(--accent-dark); }
+    h3 {
+      color: var(--primary);
+      margin-top: 0;
+    }
 
     .lead {
       font-size: 1.2rem;
-      color: var(--muted);
-      max-width: 700px;
+      color: var(--text);
+      max-width: 740px;
+    }
+
+    .founding-note {
+      margin-top: 20px;
+      padding: 14px 18px;
+      background: var(--soft);
+      border-left: 4px solid var(--accent);
+      font-weight: 700;
+      color: var(--primary);
+      max-width: 680px;
     }
 
     .buttons {
@@ -111,22 +129,23 @@
       border: 2px solid var(--accent);
     }
 
-    .primary {
+    .primary-btn {
       background: var(--accent);
-      color: white;
+      color: var(--white);
     }
 
-    .secondary {
+    .secondary-btn {
       color: var(--accent);
       background: transparent;
     }
 
-    .hero-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px;
-      box-shadow: 0 20px 50px rgba(63, 45, 32, 0.10);
+    .hero-card,
+    .card {
+      background: var(--white);
+      border: 1px solid var(--soft);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 12px 34px var(--shadow);
     }
 
     .workflow-list {
@@ -137,21 +156,30 @@
 
     .workflow-list li {
       padding: 12px 0;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--soft);
     }
 
-    .workflow-list li:last-child { border-bottom: none; }
+    .workflow-list li:last-child {
+      border-bottom: none;
+    }
 
     .video-box {
-      background: #111827;
-      color: white;
+      background: var(--primary);
+      color: var(--page);
       border-radius: 24px;
       padding: 60px 24px;
       text-align: center;
       margin-top: 28px;
+      border-bottom: 6px solid var(--accent);
     }
 
-    .video-box p { color: #d1d5db; }
+    .video-box h3 {
+      color: var(--page);
+    }
+
+    .video-box p {
+      color: var(--soft);
+    }
 
     .grid {
       display: grid;
@@ -160,15 +188,9 @@
       margin-top: 28px;
     }
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px;
-      box-shadow: 0 10px 28px rgba(63, 45, 32, 0.06);
+    .card ul {
+      padding-left: 20px;
     }
-
-    .card ul { padding-left: 20px; }
 
     .price {
       font-size: 2rem;
@@ -182,22 +204,36 @@
       transform: translateY(-6px);
     }
 
+    .pricing-note {
+      margin-top: 24px;
+      padding: 18px 22px;
+      background: var(--soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      color: var(--text);
+    }
+
     .contact {
-      background: var(--accent-dark);
-      color: white;
+      background: var(--primary);
+      color: var(--page);
       border-radius: 28px;
       padding: 48px;
       text-align: center;
+      border-bottom: 6px solid var(--accent);
     }
 
-    .contact h2 { color: white; }
+    .contact h2 {
+      color: var(--page);
+    }
 
-    .contact p { color: #e8dfd5; }
+    .contact p {
+      color: var(--soft);
+    }
 
     footer {
       padding: 30px 8%;
       text-align: center;
-      color: var(--muted);
+      color: var(--text);
       font-size: 0.9rem;
     }
 
@@ -235,7 +271,7 @@
 
 <body>
   <header>
-    <div class="logo">M&K Digital Learning Accelerator™</div>
+    <div class="logo">M&K Digital Learning</div>
     <nav>
       <a href="#demo">Demo</a>
       <a href="#problem">Problem</a>
@@ -249,15 +285,20 @@
   <main>
     <section class="hero">
       <div>
-        <div class="eyebrow">AI-Powered Storyline Development Framework</div>
+        <div class="eyebrow">AI-Powered Learning Development Workflows</div>
         <h1>Turn course requests into Storyline build packages faster.</h1>
         <p class="lead">
-          A configurable Claude-powered workflow system for instructional designers,
-          eLearning developers, and learning teams who build in Articulate Storyline and Rise.
+          The Learning Accelerator Framework™ is a configurable Claude-powered workflow system for instructional designers,
+          eLearning developers, and learning teams who build in Articulate Storyline and Rise 360.
         </p>
+
+        <div class="founding-note">
+          Currently accepting three Founding Partners at introductory pricing.
+        </div>
+
         <div class="buttons">
-          <a class="button primary" href="#demo">Watch the Demo</a>
-          <a class="button secondary" href="#contact">Schedule a Call</a>
+          <a class="button primary-btn" href="#demo">Watch the Demo</a>
+          <a class="button secondary-btn" href="#contact">Schedule a Call</a>
         </div>
       </div>
 
@@ -280,8 +321,7 @@
       <div class="eyebrow">Watch the Demo</div>
       <h2>From course request to build guide in minutes.</h2>
       <p class="lead">
-        Show a fictional course request, run the discovery workflow, and reveal the resulting
-        Storyline build package.
+        See how a fictional course request becomes a structured eLearning build package.
       </p>
 
       <div class="video-box">
@@ -294,6 +334,7 @@
     <section id="problem">
       <div class="eyebrow">The Problem</div>
       <h2>Why Storyline projects are slow</h2>
+
       <div class="grid">
         <div class="card">
           <h3>Messy discovery</h3>
@@ -302,6 +343,7 @@
             vague audiences, and missing success criteria.
           </p>
         </div>
+
         <div class="card">
           <h3>Too much interpretation</h3>
           <p>
@@ -309,6 +351,7 @@
             branding requirements into actual build decisions.
           </p>
         </div>
+
         <div class="card">
           <h3>Manual QA</h3>
           <p>
@@ -323,7 +366,7 @@
       <div class="eyebrow">The Solution</div>
       <h2>A repeatable AI-assisted eLearning workflow</h2>
       <p class="lead">
-        The M&K Digital Learning Accelerator™ helps teams move from intake to design,
+        The Learning Accelerator Framework™ helps teams move from intake to design,
         prototype, build guide, QA, and publishing support using a structured set of
         configurable Claude skills.
       </p>
@@ -336,6 +379,7 @@
             connector settings, and file conventions.
           </p>
         </div>
+
         <div class="card">
           <h3>2. Generate</h3>
           <p>
@@ -343,6 +387,7 @@
             HTML prototypes, and importable PowerPoint drafts.
           </p>
         </div>
+
         <div class="card">
           <h3>3. Verify</h3>
           <p>
@@ -394,8 +439,10 @@
       <div class="grid">
         <div class="card">
           <h3>DIY Package</h3>
-          <div class="price">Starting at $799</div>
-          <p>Best for experienced IDs or developers who are comfortable installing and configuring skills independently.</p>
+          <div class="price">Starting at $799*</div>
+          <p>
+            Best for experienced instructional designers or developers who are comfortable installing and configuring skills independently.
+          </p>
           <ul>
             <li>14 configurable workflow skills</li>
             <li>Installation guide</li>
@@ -408,8 +455,10 @@
 
         <div class="card highlight">
           <h3>Guided Implementation</h3>
-          <div class="price">Starting at $2,500</div>
-          <p>Best for consultants, agencies, or teams that want help getting set up correctly.</p>
+          <div class="price">Starting at $2,500*</div>
+          <p>
+            Best for consultants, agencies, or teams that want help getting set up correctly.
+          </p>
           <ul>
             <li>Everything in DIY</li>
             <li>Live setup session</li>
@@ -422,8 +471,10 @@
 
         <div class="card">
           <h3>Managed Optimization</h3>
-          <div class="price">Starting at $750/mo</div>
-          <p>Best for teams that want ongoing version updates and workflow optimization.</p>
+          <div class="price">Starting at $750/mo*</div>
+          <p>
+            Best for teams that want ongoing version updates and workflow optimization.
+          </p>
           <ul>
             <li>Quarterly version updates</li>
             <li>Claude compatibility review</li>
@@ -434,6 +485,12 @@
           </ul>
         </div>
       </div>
+
+      <div class="pricing-note">
+        <strong>*Founding Partner Pricing Available.</strong>
+        Currently accepting three founding clients. Founding partners receive discounted pricing in exchange for feedback,
+        testimonials, and case study participation.
+      </div>
     </section>
 
     <section id="contact">
@@ -443,16 +500,21 @@
           Want to see whether this framework could support your Storyline or Rise workflow?
           Let’s review your current process and identify where AI-assisted workflows could reduce rework.
         </p>
+
         <div class="buttons" style="justify-content:center;">
-          <a class="button primary" href="mailto:your-email@example.com?subject=M%26K%20Digital%20Learning%20Accelerator%20Call">Email to Schedule</a>
-          <a class="button secondary" href="https://www.linkedin.com/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+          <a class="button primary-btn" href="mailto:michelle@mkacreshomestead.com?subject=Learning%20Accelerator%20Framework%20Call">
+            Email to Schedule
+          </a>
+          <a class="button secondary-btn" href="https://www.linkedin.com/" target="_blank" rel="noopener">
+            Connect on LinkedIn
+          </a>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    © 2026 M&K Digital Learning Accelerator™. All rights reserved.
+    © 2026 M&K Digital Learning. All rights reserved.
   </footer>
 </body>
 </html>
